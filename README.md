@@ -2,27 +2,76 @@
 
 Free, open-source hobby project. No affiliation. Made with ❤️ for the love of music.
 
-**A Carnatic concert in a box for the M-VAVE FM-1, tried so far only in emulators. [Try it now in your browser](https://cindulasai.github.io/fm1-carnatic/).** Pick a raga, a tala and a voice, press Play, and it performs on its own: the tanpura first, then alapana, tanam, a kriti-like theme in tala with sangatis, kalpanaswaram rounds drawing on the raga's signature phrases, a korvai the lead sings with the mridangam, a tani avartanam (the mridangam, the ghatam and the kanjira each alone, the mridangam changing to tisra nadai, then the koraippu, where they trade ever shorter turns, and all three together for a faran, the mohara and a korvai on samam), the theme once more, and a close on Sa. Play a few keys and it takes up your phrase and develops it.
+**A Carnatic concert in a box for the M-VAVE FM-1.**
 
-Instruments: tanpura, mridangam, ghatam, kanjira, and a lead voice of veena, violin, flute, acoustic guitar, nadaswaram, electric mandolin, chitravina, saxophone, keyboard, viola, slide guitar, jalatharangam, harmonium, fusion synth, [analog synth](docs/SYNTH.md), electric violin, or a singer: [a man or a boy, a woman or a girl](docs/VOCAL.md) (akaram in the alapana, the swaras sung as sa ri ga ma in kalpanaswaram); with the flute or the singer, an accompanying violin plays along with it in the song (50 ms behind, 6 dB under, to the right), echoes it in the alapana and then plays its own, and takes turns with it in kalpanaswaram and niraval, as violinists accompany flautists in concert. The guitar plays as Carnatic guitarists do: quick swaras in pairs, the pick sounding the first and the left hand (a slide, hammer-on or pull-off) the second; slow notes each picked; it plays alone, with no violin. The nadaswaram comes with its temple ensemble, the periya melam: a second nadaswaram (its pair, taking turns in the alapana and the swaras, in unison in the song), the tavil in place of the mridangam (it opens, before the nadaswaram; it plays soft solfa phrases under the alapana and rolls where the nadaswaram holds a note; the tani is the tavil's alone), the ottu's drone in place of the tanpura, and the talam on every beat of the tala. Its sound is fitted to measurements of masters' recordings. The flute and the violin are fitted the same way: the flute is an open pipe with harmonics measured from published recordings, breath and chiff; the violin bows with measured rosin noise, its bow landing at its own place each stroke, and it keeps its note (it never slips to the octave, as v11's did about once in five bows); both phrase their alapana as the masters do, moving more and parting notes with the breath or the bow. The sounds use physical models and harmonic synthesis. No recordings are bundled.
+### ▶ [Play FM1 Carnatic in your browser](https://cindulasai.github.io/fm1-carnatic/)
 
-**Emulator only so far.** This firmware has never been installed on a physical FM-1. Please do not flash it to hardware yet; if you do, it is entirely at your own risk. It comes with no warranty ([LICENSE](LICENSE), sections 15 and 16); [how to put the stock firmware back](docs/RELEASE_NOTES.md). M-VAVE and FM-1 are trademarks of their owners; this project is not affiliated with or endorsed by them.
+Click **Start** in the emulator, then **GLO** on the panel for a whole concert, or **PLAY** for one raga. Nothing to install.
 
-## Try it in the emulator
+[Play in your browser](https://cindulasai.github.io/fm1-carnatic/) · [Download firmware](https://cindulasai.github.io/fm1-carnatic/fm1-carnatic-2.0.0.fwsc) · [Beginner's guide](docs/GUIDE.md) · [Ragas](#the-154-ragas)
 
-In a browser, with nothing to install: **[try it now](https://cindulasai.github.io/fm1-carnatic/)**. Click the keys or use the computer keyboard; it runs in Joakim Eriksson's [web emulator](https://github.com/joakimeriksson/fm1-emu).
+[![FM1 Carnatic in the browser emulator: a concert in raga Todi, with veena, mridangam, ghatam and tanpura on stage](docs/img/concert.png)](https://cindulasai.github.io/fm1-carnatic/)
 
-On your own computer:
+Press Play and the musicians take the stage: the tanpura first, then alapana, tanam, a kriti, kalpanaswaram and the drummers' own turn, closing on Sa. Play a few keys and the lead takes up your phrase and develops it. Turn a knob and you have another raga, another tala, another voice.
 
-```sh
-./tools/play_carnatic.sh
-```
+Use it to listen to a concert, to learn what a raga sounds like, to practise with a tanpura and talam, or just to have good company for an evening.
 
-This opens `build/fm1-carnatic-2.0.0.fwsc` in Joakim Eriksson's `fm1-live` emulator at 160 MHz with MIDI off. Put `fm1-live` on your PATH, or set `FM1_EMULATOR` to it. See [EMULATOR.md](EMULATOR.md).
+**154 ragas · 42 varnams · 18 lead voices · 7 talas.** Every sound is made by the synth itself: no recordings are inside.
 
-New to Carnatic music? Read [the beginner's guide](docs/GUIDE.md). It explains every knob in plain words.
+**Please note:** it has been tried only in emulators, never on a physical FM-1. Please do not install it on hardware yet; if you do, it is at your own risk and without warranty ([LICENSE](LICENSE), sections 15 and 16). [How to put the stock firmware back](docs/RELEASE_NOTES.md).
+
+## Try these first
+
+In the browser, click the panel or use your computer keyboard. Drag a knob to turn it.
+
+| To hear or see | On the panel | Computer key |
+| --- | --- | --- |
+| **A whole concert**, from varnam to mangalam | **GLO** | `6` |
+| **One raga**, from alapana to the drums | **PLAY** | `Space` |
+| **Another raga** | turn **PRESETS** | drag |
+| **Another instrument or singer** | turn **KNOB 4** | drag |
+| **A concert for your mood or the hour** | hold **GLO** | hold `6` |
+| **A ragam-tanam-pallavi** | **EDIT** | `5` |
+| **Your own phrase, turned into music** | a few white keys, then pause | `A` `S` `D` `F` … |
+| **The raga's signature phrases** | black keys | `W` `E` `T` `Y` … |
+| **What this raga is**: its scale, feeling and songs | **SEL** (SCL), twice | `2` `2` |
+| **Lessons**, from sarali varisai onwards | **SEQ** | `0` |
+| **A tanpura to sing with** | **ENV** | `3` |
+| **Back to the stage** | **HOME** | `7` |
+
+## A look inside
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/raga.png" alt="Raga Todi: its melakarta, arohana, avarohana and tala"><br><b>The raga</b>: scale, tala and what is playing</td>
+<td width="50%"><img src="docs/img/guide.png" alt="Raga guide: what to imagine, time and feeling, a concert song and its composer"><br><b>Its guide</b>: feeling, hour and songs</td>
+</tr>
+<tr>
+<td><img src="docs/img/practice.png" alt="Practice studio: first lessons such as sarali, janta, alankara and gamaka"><br><b>Practice studio</b>: lessons step by step</td>
+<td><img src="docs/img/tanpura.png" alt="Tanpura page with pitch, fine tune, speed and level"><br><b>Tanpura and shruti box</b></td>
+</tr>
+<tr>
+<td><img src="docs/img/sound.png" alt="Sound page for the veena: jivari, pluck, ring and side"><br><b>Shape each instrument's sound</b></td>
+<td valign="middle"><b>Go further</b><br><br>
+<a href="docs/CONCERT.md">Concerts</a> · <a href="docs/FEELING.md">Ragas by feeling and hour</a><br>
+<a href="docs/SCHOOL.md">First lessons</a> · <a href="docs/STUDIO.md">Practice studio</a><br>
+<a href="docs/RAGA_LISTENING.md">Listening exercises</a> · <a href="docs/DRONE_PRACTICE.md">Tanpura and talam</a><br>
+<a href="docs/PLAYERS.md">Who plays</a> · <a href="docs/RECITAL.md">Instruments</a> · <a href="docs/VOCAL.md">Singers</a></td>
+</tr>
+</table>
+
+## The musicians
+
+- **Leads:** veena, violin, flute, acoustic guitar, nadaswaram with its temple ensemble, electric mandolin, chitravina, saxophone, keyboard, viola, slide guitar, jalatharangam, harmonium, fusion synth, [analog synth](docs/SYNTH.md), electric violin, and two singers, [female and male](docs/VOCAL.md).
+- **Percussion:** mridangam, ghatam, kanjira or morsing; the tavil with the nadaswaram.
+- **With them:** the tanpura, and an accompanying violin that echoes a flautist or singer and takes turns with them.
+
+They play as their families do: the flute breathes, the violin bows, the guitar picks quick swaras in pairs, the singers sing akaram in the alapana and sa ri ga ma in kalpanaswaram.
 
 ## Controls
+
+<details>
+<summary><b>Every button and knob</b></summary>
 
 **Practice on FM-1** — Press **ENV** for tanpura and turn PRESETS for shruti box or analog-style tanpura. Press **LFO** for talam. Use both together and press SCL to switch controls. Tala Master (all 35 Suladi talam and jati pairs) is in SEQ, under Rhythm. SAVE keeps the settings. [Singing practice, controls and research](docs/DRONE_PRACTICE.md)
 
@@ -36,7 +85,7 @@ New to Carnatic music? Read [the beginner's guide](docs/GUIDE.md). It explains e
 | **Select** | Stage: Auto (the whole concert arc), Alapana, Tanam, Kriti, Swaram (kalpanaswaram, then the tani and its mohara) or Pallavi (a one-cycle line with its arudi, niraval, trikalam, swaras, the tani) |
 | **Knob 1** | Kalam: tempo in aksharas per minute, 40 to 120 |
 | **Knob 2** | Gamaka depth, 0 to 100 % |
-| **Knob 4** | Lead voice: veena, violin, flute, acoustic guitar, nadaswaram (with its temple ensemble), [mandolin, chitravina, saxophone, keyboard, viola, slide guitar, jalatharangam, harmonium or fusion](docs/RECITAL.md), [analog synth](docs/SYNTH.md), electric violin, VOCAL FEMALE or VOCAL MALE ([how they sing tanam](docs/TANAM.md)). Every screen shows its place in that list (1 to 17) before the name, for example 3 FLUTE, so a favourite is easy to find again; SAVE keeps it. In FX, ALGORITHM selects Man or Boy for VOCAL MALE, Woman or Girl for VOCAL FEMALE |
+| **Knob 4** | Lead voice, in alphabetical order: [analog synth](docs/SYNTH.md), chitravina, electric violin, flute, [fusion](docs/RECITAL.md), acoustic guitar, harmonium, jalatharangam, keyboard, mandolin, nadaswaram (with its temple ensemble), saxophone, slide guitar, veena, viola, violin, VOCAL FEMALE and VOCAL MALE ([how they sing tanam](docs/TANAM.md)). Every screen shows its place in that list (1 to 18) before the name, for example 4 FLUTE, so a favourite is easy to find again; SAVE keeps it. In FX, ALGORITHM selects Man or Boy for VOCAL MALE, Woman or Girl for VOCAL FEMALE |
 | **Knob 3** | Sruti: Sa on any note from C to B (C3 to B3), shown with its kattai: C 1, C# 1.5, D 2 … B 7 |
 | **SCL** (SEL) | Two pages to read: the raga's scale, then its [guide](docs/LISTENING.md). The knobs change nothing there except PRESETS, which turns to another raga. Hold SCL and turn SELECT to set **Memory**, how long the line you play is kept: OFF (the lead only answers it), 1 KRITI, 3 KRITIS, or KEEP (until you stop; the start). SAVE keeps the setting. Hold SCL and turn PRESETS to jump through the ragas by letter. The guide has the raga's [time and feeling](docs/FEELING.md) (and says when they are by likeness, no source found), songs with their composers, six phrases (each on a black key) and resting notes; SELECT turns its pages. Once more returns. |
 | **FX** | Open TONE where you left it, even after a power-off; a lead newly chosen with Knob 4 opens on its own sound. All the sound settings are here. Hold FX to choose who leads in the concerts: [new players](docs/PLAYERS.md#players-who-change-in-a-concert) at each raga (the start), many within one, or one throughout. The top line shows the stage's own knobs: kalam, gamaka, sruti and lead. PLAY starts and pauses the music and FX stays open. Press FX again to return to the concert. |
@@ -60,7 +109,12 @@ Changing the raga, tala or stage starts that music afresh. Kalam, gamaka, voice,
 
 The [concert screen](docs/KUTCHERI.md) puts the raga title above the musicians. The swara appears over the lead, and the beat number appears over the drummer. The grouped markers below show the tala. Press SCL for the parent raga, arohana and avarohana, including vakra turns, and again for the guide.
 
+</details>
+
 ## The 154 ragas
+
+<details>
+<summary><b>All 154, in the order PRESETS goes through them</b></summary>
 
 In the order PRESETS goes through them; the number is the one on the screen. SCL held, PRESETS jumps by letter. New ragas are added this way. See [listening exercises](docs/RAGA_LISTENING.md) and [the practice guide and scale sources](docs/SCHOOL.md).
 
@@ -82,8 +136,10 @@ In the order PRESETS goes through them; the number is the one on the screen. SCL
 - **142–152** · Vachaspati, Vagadhiswari, Vakulabharanam, Valaji, Varali, Varamu, Vasantabhairavi, Vasantha, Vasanthi, Vijayanagari, Vijayashri
 - **153–154** · Yadukulakambhoji, Yamuna Kalyani
 
+</details>
 
-### Original repertoire
+<details>
+<summary><b>Scales of the first nineteen</b></summary>
 
 | Raga | Kind | Swaras |
 |---|---|---|
@@ -111,9 +167,16 @@ Each swara has its anchor in just intonation and its own characteristic ornament
 
 Sri, Begada and Anandabhairavi are *vakra* ragas: their scales turn back on themselves, so a melody may move between two swaras only where the arohana or avarohana does. In Sri, for example, Ga is heard only in the turn R G R, and Begada and Anandabhairavi climb S G R G M. The composer follows these moves in every stage. Begada and Anandabhairavi sing their occasional foreign swaras (anya swaras) sparingly, late in the alapana and only inside the phrases the tradition attests, and Sri is sung without Dha, as in its common arohana and avarohana. Saveri's arohana leaves out Ga and Ni ("arohe ga ni varjitah", Venkatamakhin), so it too moves only as its arohana and avarohana do: Ga and Ni are reached only on the way down. The tuning, ornaments and resting notes are listed in docs/RAGAS.md.
 
-## What is machine-checked, and what is not
+</details>
+
+## What is checked, and what is not
 
 > Every generated note belongs to the selected raga, or to one of the anya phrases the tradition attests for it (Begada, Anandabhairavi); Sa and Pa are never shaken (no kampita), though a jaru or janta may lead into them and the nadaswaram's lips shade a long one by 24 cents at most, as the masters' do; and every korvai and kalpanaswaram lands exactly on samam/eduppu — machine-checked over thousands of generated pieces. Instrument tone is a physically modelled approximation that still needs review by a Carnatic musician.
+
+No musician has reviewed it yet. A good ear is the judge, and corrections are welcome.
+
+<details>
+<summary><b>What the tests check</b></summary>
 
 The project's tests check these properties over thousands of generated pieces:
 - every note sounds a swara of the selected raga, or an anya swara inside one of its attested phrases;
@@ -128,11 +191,10 @@ The project's tests check these properties over thousands of generated pieces:
 - the pallavi's line lasts one cycle from its eduppu, its arudi (a resting note held at least a beat) falls on the tala's second section at the same point in every statement; each niraval keeps its rhythm and arudi with at least a third of the other swaras new, and no two niravals are alike: there are three in at least 95 % of pieces, fewer only where the raga's moves allow no more different walks in that rhythm (in the test pieces, Begada in Rupaka or Khanda Chapu, and one Anandabhairavi piece); the trikalam runs at half, single, double and tisra speed over exactly six cycles; the mridangam marks every statement's eduppu and arudi;
 - the first eight ragas play exactly as they did before the vakra ragas were added, and every stage before the Pallavi exactly as before it was added (event-for-event); the eleven ragas through v6 play and are ornamented exactly as reviewed then, now that eight more are added.
 
-A 160 MHz desktop emulator run switched among twelve selections during alapana with the first Swara Voice, reaching 42.1% of the audio block deadline. The present Vocal reaches 47.1% in a 90-second alapana and 76.8% in a 120-second fast swaram. The instrument tests include a 90-second Kalyani stress run per updated voice with Sparkle effects. These results apply to the tested settings in emulation. Physical hardware performance is unverified.
+</details>
 
-Directional phrases use the scale's permitted steps. If a phrase needs another turn to return to Sa, the composer makes room for it before starting the stage. A lower-register excursion requires an available return path between mandra Pa and tara Pa. In Navarasa Kanada the lower descent from Dha to Ma would take the phrase below this limit.
-
-The application uses 553,892 of 581,564 bytes. Static main memory uses 59,504 of 98,304 bytes and the separate pool uses 332,108 of 344,064 bytes. Keep stack and real-time processing margins when budgeting new work.
+<details>
+<summary><b>Known limits</b></summary>
 
 Limits:
 - **Tone.** The instrument sound is a physically modelled approximation. It still needs a Carnatic musician's ear. The flute's and the violin's follow measurements of published recordings; no recording is in the firmware, and no artist is imitated.
@@ -144,6 +206,25 @@ Limits:
 - **Anya swaras.** In Anandabhairavi and Begada the lead sometimes borrows a swara from outside the scale (an *anya swara*), but only in the phrases where the tradition uses it: Anandabhairavi's Ga3 (ma pa ma ga ga ma), Dha1 (ga ma pa da pa) and Ni3 (sa da ni sa), and Begada's kaisiki Ni2 (pa da ni da pa). These phrases come late in an alapana, in about half of them, at most twice each. They are sung plainly. The screen then names the borrowed swara, for example Ni2. Scholars differ on how freely these swaras are used (Dikshitar's school avoids Ga3 and Ni3 in Anandabhairavi), so a musician should judge them.
 - **Signature phrases.** Six per raga, written from standard teaching material. Phrases that repeat a pair of notes (a b a b) are left out of kalpanaswaram, because the swara passages never trill.
 - **Velocity.** Key velocity is not used yet.
+
+</details>
+
+<details>
+<summary><b>Processor and memory</b></summary>
+
+The application uses 553,892 of 581,564 bytes. Static main memory uses 59,504 of 98,304 bytes and the separate pool uses 332,108 of 344,064 bytes.
+
+In the emulator's chip-timing test at 240 MHz, a singer in fast kalpanaswaram reaches 82 % of the audio deadline at its peak and 55 % on average, with no late audio. Physical hardware performance is unverified.
+
+</details>
+
+## Run it on your computer
+
+```sh
+./tools/play_carnatic.sh
+```
+
+This opens `build/fm1-carnatic-2.0.0.fwsc` in Joakim Eriksson's [`fm1-live`](https://github.com/joakimeriksson/fm1-emu) emulator. Put `fm1-live` on your PATH, or set `FM1_EMULATOR` to it. See [EMULATOR.md](EMULATOR.md). `tools/make_demos.sh` records a demo of every raga.
 
 ## Build
 
