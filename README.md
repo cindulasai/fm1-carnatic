@@ -18,7 +18,7 @@ Use it to listen to a concert, to learn what a raga sounds like, to practise wit
 
 **154 ragas · 42 varnams · 18 lead voices · 7 talas.** Every sound is made by the synth itself: no recordings are inside.
 
-**Please note:** it has been tried only in emulators, never on a physical FM-1. Please do not install it on hardware yet; if you do, it is at your own risk and without warranty ([LICENSE](LICENSE), sections 15 and 16). [How to put the stock firmware back](docs/RELEASE_NOTES.md).
+**On your FM-1:** installed and played on one real FM-1 (newer flash chip `B36014`), from the official V15 and from FM1 Dark, and back again. Timing and battery life have not been measured on the device. Installing any custom firmware is at your own risk, without warranty ([LICENSE](LICENSE), sections 15 and 16). [How to install it and go back](docs/INSTALL.md).
 
 ## Try these first
 
@@ -165,7 +165,7 @@ In the order PRESETS goes through them; the number is the one on the screen. SCL
 
 Each swara has its anchor in just intonation and its own characteristic ornament (kampita, nokku, or plain), shaped by the notes around it. Sa and Pa are never shaken, though a slide (jaru) or a stressed repeat (janta) may lead into them.
 
-Sri, Begada and Anandabhairavi are *vakra* ragas: their scales turn back on themselves, so a melody may move between two swaras only where the arohana or avarohana does. In Sri, for example, Ga is heard only in the turn R G R, and Begada and Anandabhairavi climb S G R G M. The composer follows these moves in every stage. Begada and Anandabhairavi sing their occasional foreign swaras (anya swaras) sparingly, late in the alapana and only inside the phrases the tradition attests, and Sri is sung without Dha, as in its common arohana and avarohana. Saveri's arohana leaves out Ga and Ni ("arohe ga ni varjitah", Venkatamakhin), so it too moves only as its arohana and avarohana do: Ga and Ni are reached only on the way down. The tuning, ornaments and resting notes are listed in docs/RAGAS.md.
+Sri, Begada and Anandabhairavi are *vakra* ragas: their scales turn back on themselves, so a melody may move between two swaras only where the arohana or avarohana does. In Sri, for example, Ga is heard only in the turn R G R, and Begada and Anandabhairavi climb S G R G M. The composer follows these moves in every stage. Begada and Anandabhairavi sing their occasional foreign swaras (anya swaras) sparingly, late in the alapana and only inside the phrases the tradition attests, and Sri is sung without Dha, as in its common arohana and avarohana. Saveri's arohana leaves out Ga and Ni ("arohe ga ni varjitah", Venkatamakhin), so it too moves only as its arohana and avarohana do: Ga and Ni are reached only on the way down.
 
 </details>
 
@@ -214,7 +214,7 @@ Limits:
 
 The application uses 553,892 of 581,564 bytes. Static main memory uses 59,504 of 98,304 bytes and the separate pool uses 332,108 of 344,064 bytes.
 
-In the emulator's chip-timing test at 240 MHz, a singer in fast kalpanaswaram reaches 82 % of the audio deadline at its peak and 55 % on average, with no late audio. Physical hardware performance is unverified.
+In the emulator's chip-timing test at 240 MHz, a singer in fast kalpanaswaram reaches 82 % of the audio deadline at its peak and 55 % on average, with no late audio. Timing on a physical FM-1 has not been measured.
 
 </details>
 
@@ -224,7 +224,7 @@ In the emulator's chip-timing test at 240 MHz, a singer in fast kalpanaswaram re
 ./tools/play_carnatic.sh
 ```
 
-This opens `build/fm1-carnatic-2.0.0.fwsc` in Joakim Eriksson's [`fm1-live`](https://github.com/joakimeriksson/fm1-emu) emulator. Put `fm1-live` on your PATH, or set `FM1_EMULATOR` to it. See [EMULATOR.md](EMULATOR.md). `tools/make_demos.sh` records a demo of every raga.
+This opens `build/fm1-carnatic-2.0.0.fwsc` in Joakim Eriksson's [`fm1-live`](https://github.com/joakimeriksson/fm1-emu) emulator. Put `fm1-live` on your PATH, or set `FM1_EMULATOR` to it. See [EMULATOR.md](EMULATOR.md).
 
 ## Build
 

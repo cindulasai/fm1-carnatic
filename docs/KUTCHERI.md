@@ -21,7 +21,7 @@ Each lead instrument, the tanpura, the mridangam, the ghatam, the kanjira, the m
 
 The stage sits between a 26-pixel title, always the raga sounding: its number, then its name in white, as large as fits, and a 36-pixel footer in the larger letters (the small ones when a line is too long). The first row shows the selected section and the tala. Auto adds the current section in white. The second row shows the four knobs in panel order: KAL, GAM, the sruti and the lead. Here and in the button hints of a stopped concert, gold is the control and white is what it does or its value.
 
-The battery is at the top right and a gold tick beside the raga number marks a saved setup, coral while something in it is changed and not saved. Each lead instrument is drawn as large as the space between its neighbours allows; `tests/stage_room_test.py` plays every one and checks that it never reaches another player.
+The battery is at the top right and a gold tick beside the raga number marks a saved setup, coral while something in it is changed and not saved. Each lead instrument is drawn as large as the space between its neighbours allows.
 
 The artists are original pixel drawings rendered in C. The stage reads the current note, accompaniment, pluck envelopes, drum events and tala from the engine. Bow travel, breathing, facial expressions and individual finger positions are stylized gestures. The display does not simulate exact fingering, reproduce any particular performer or use photographs. The scene belongs to the firmware display. The phone app keeps its touch layout.
 

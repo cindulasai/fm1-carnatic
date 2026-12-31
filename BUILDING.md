@@ -32,4 +32,4 @@ JIELI_TOOLCHAIN=/path/to/toolchain AC79_SDK=/path/to/ac79-sdk \
 - `build/amb.bin`, `build/amb.elf`, `build/amb.dis`: application outputs used by the build checks.
 - `build/loader/ota.bin`: update loader.
 
-The build checks firmware memory bounds, RAM-resident routines, register access, soft-double references and `.fwsc` structure. A successful build does not establish physical device safety or sound quality. The current project still needs flash-storage isolation work before a hardware installation should be attempted.
+The build checks firmware memory bounds, RAM-resident routines, register access, soft-double references and `.fwsc` structure. A successful build does not establish physical device safety or sound quality. To install on a device, see [installing](docs/INSTALL.md).

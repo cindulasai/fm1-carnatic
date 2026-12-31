@@ -15,4 +15,4 @@ This runs `build/fm1-carnatic-2.0.0.fwsc` at 160 MHz with MIDI off. Put `fm1-liv
 
 All the controls are listed in the [README](README.md#controls).
 
-A run in the emulator says nothing about physical FM-1 hardware, where this build has never been installed.
+A run in the emulator does not show timing or sound on a physical FM-1. The firmware has been installed and played on one (see the [README](README.md)).

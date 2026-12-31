@@ -1,0 +1,11 @@
+{
+  "what": "A generative Carnatic concert and practice synth: whole concerts with mridangam, violin and tanpura, lessons and a song recorder. 154 ragas, 42 varnams, 18 lead voices, 7 talas. All sound is synthesized.",
+  "author": "Sai Cindula",
+  "kinds": [
+    "synth"
+  ],
+  "color": "#FFAD97",
+  "sounds": "none",
+  "play": "https://cindulasai.github.io/fm1-carnatic/",
+  "image": "docs/img/card.png"
+}
