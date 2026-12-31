@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Every raga's times of day and feelings: python tools/feelings.py  ->  the table of composer.c; with an argument the rows of
+docs/FEELING.md (tests/docs_test.py checks that both are these). SAID: what a source says (letters as in docs/FEELING.md);
+HOUR, LIKE: placed by likeness, no source found."""
+import re
+import sys
+from pathlib import Path
+M, E, J, P, L, T = 1, 2, 4, 8, 16, 32
+B = M | E
+SAID = {}
+def said(bits, text):
+    for x in text.split(','):
+        n, _, src = x.strip().rpartition(' ')
+        SAID.setdefault(n, []).append((bits, src))
+said(M, "BHOOPALAM SWK,REVAGUPTI SNW,BOWLI SNWK,MALAYAMARUTHAM SNW,BILAHARI SNK,KEDARAM SK,DHANYASI SK,ASAVERI SK,SAVERI SK,MALAHARI NW,VALAJI S,SUDDHASAVERI S,AHIRI SNW")
+said(E, "VASANTHA SWK,NATTAIKURINJI SNK,POORVIKALYANI SNK,KALYANI SN,SHANKARABHARANAM S,SAMA S,MANDARI S,MOHANAM S,SARASWATHI SN,ABHOGI NW,"
+        "SHANMUKHAPRIYA K,ANANDABHAIRAVI K,PUNNAGAVARALI N,BHAIRAVI S,HAMSANANDI N,GOURIMANOHARI N,ANDOLIKA N,MADHUVANTI W,BAGESHRI W,"
+        "DARBARIKANADA W,TILANG W")
+said(B, "TODI S,MAYAMALAVAGOWLA SW,CHAKRAVAKAM S,KHARAHARAPRIYA S,BALAHAMSA S,KAMBHOJI S,KHAMAS S,ARABHI S,BEHAG S,GOWLA S,GOWLIPANTU S,"
+        "SRIRANJANI S,REETHIGOWLA S,DARBAR S,KANADA S,BEGADA S,SIMHENDRAMADHYAMAM S,DEVAGANDHARI S,MAAND S,SAHANA W")
+said(B, "KEDARAGOWLA SKW")
+said(B, "NARAYANAGOWLA A")            # A: "suitable for singing at all times": Sangita Sampradaya Pradarsini, 1904
+said(B, "RUDRAPRIYA A")
+said(E, "NEELAMBARI AQ")               # "suitable for singing in the evenings"; the festival's library: night
+said(L, "NEELAMBARI VQ"); said(T, "NEELAMBARI Q")
+said(J, "BILAHARI SNP,KEDARAM S,BEHAG SNA,MOHANAM NAP,DEVAGANDHARI S,KEDARAGOWLA NA,ANANDABHAIRAVI W,ARABHI W,ATANA W,JANARANJANI W")
+said(P, "SAMA SA,MAYAMALAVAGOWLA SAW,BHOOPALAM S,MALAYAMARUTHAM SN,MADHYAMAVATI NA,MALAHARI W,YAMUNA KALYANI W")
+said(L, "KHAMAS SNAW,KAPI NA,BEHAG SNA,TODI SN,ABHOGI N,REETHIGOWLA W,DHANYASI W,MADHUVANTI W,NATABHAIRAVI W,YAMUNA KALYANI W")
+said(T, "SAHANA SW,KANADA SA,GOWLIPANTU S,MUKHARI SN,PUNNAGAVARALI SAPW,AHIRI SW,REVATI NW,VARALI P,POORVIKALYANI S,KHARAHARAPRIYA W,"
+        "SHUBHAPANTUVARALI W,SAVERI W,CHARUKESI W,CHAKRAVAKAM W,SINDHUBHAIRAVI W,ABHERI W")
+# T: the hours of 74 ragas in temples, by the nadaswaram school of Palani (Tirukkoyil, December 1958)
+said(M, "BHOOPALAM T,BOWLI T,MALAYAMARUTHAM T,VALAJI T,MAYAMALAVAGOWLA T,BILAHARI T,KEDARAM T,GOWLIPANTU T,JAGANMOHINI T,SUDDHADHANYASI T,"
+        "DHANYASI T,ASAVERI T,SAVERI T,ARABHI T,DEVAGANDHARI T,DEVAMANOHARI T,SURUTTI T,SRI T,MANIRANGU T,BRINDAVANA SARANGA T,DARBAR T")
+said(E, "POORVIKALYANI T,PANTUVARALI T,VASANTHA T,LALITHA T,SARASWATHI T,KALYANI T,SHANKARABHARANAM T,BHAIRAVI T,KHARAHARAPRIYA T,NARAYANI T,"
+        "HAMSADHWANI T,GOWLA T,KAMBHOJI T,SHANMUKHAPRIYA T,TODI T,NATABHAIRAVI T,HARIKAMBHOJI T,KHAMAS T,RANJANI T,SIMHENDRAMADHYAMAM T,"
+        "CHARUKESI T,KEERAVANI T,REETHIGOWLA T,ANANDABHAIRAVI T,YADUKULAKAMBHOJI T,ATANA T,KEDARAGOWLA T,BEGADA T,SAMA T,VARALI T,DHARMAVATI T,"
+        "HEMAVATI T,HINDOLAM T,BAGESHRI T,MOHANAM T")
+# noon to four in that list: neither morning nor evening, so both
+said(B, "SUDDHA BANGALA T,POORNACHANDRIKA T,MUKHARI T,NATTAIKURINJI T,HUSENI T,HAMSANANDI T,MANDARI T")
+# the rasas: F a teacher on rasikas.org, 2007, from Sambamoorthy and experience; V a veena player's article, 2009; G the karnATik glossary and
+# page; R Lalgudi Jayaraman's navarasa varnam; D the Shankar Mahadevan Academy's directory. Courage, laughter, wonder: joyful; devotion: love.
+# (Anger, fear and disgust have no choice here and place nothing.)
+said(J, "ARABHI FVD,GOWLA F,NATTAI FVD,KEDARAM FG,BEGADA FGD,GAMBHEERANATTAI FV,HAMSADHWANI FGD,ATANA FVG,KAMBHOJI F,DEVAMANOHARI F,KUNTALAVARALI FV,"
+        "NAVARASAKANADA FV,JANARANJANI FV,MOHANAM FVGD,ANANDABHAIRAVI FV,KADANAKUTHUHALAM FV,HAMSANANDI V,SARANGA VGR,BILAHARI VGRD,"
+        "MOHANAKALYANI V,KEDARAGOWLA V,VASANTHA V,MALAYAMARUTHAM V,DEVAGANDHARI G,BEHAG G,VALAJI RD,KALYANI D,SHANKARABHARANAM D,SRIRANJANI D,"
+        "AMRITAVARSHINI D,VACHASPATI D,BALAHAMSA V")
+said(P, "SAMA FVG,YADUKULAKAMBHOJI V,MADHYAMAVATI VD,SURUTTI V,VASANTHA G,SRI D,HINDOLAM D,MAYAMALAVAGOWLA D,ABHOGI D,SAHANA D,ANANDABHAIRAVI D,"
+        "REETHIGOWLA D")
+said(L, "BEHAG FV,KAPI FVD,KHAMAS FVG,KHARAHARAPRIYA VGD,YAMUNA KALYANI V,BRINDAVANA SARANGA V,ASAVERI G,BHAIRAVI GD,HUSENI GR,KANADA G,KALYANI G,"
+        "SAHANA G,SURUTTI G,REVATI G,ABHERI D,TODI D,HINDOLAM D,KAMBHOJI D,HAMSANANDI D,MAYAMALAVAGOWLA D,SINDHUBHAIRAVI D,REETHIGOWLA D,"
+        "SAVERI D,GOWLA D,ARABHI D,KEDARAGOWLA D,SARASWATHI D,RANJANI D,HARIKAMBHOJI D,NATABHAIRAVI D,VACHASPATI D,PANTUVARALI D")
+said(T, "MUKHARI FV,TODI FD,BHAIRAVI FD,PUNNAGAVARALI FV,SAVERI FVD,SAHANA FVGRD,KANADA FVG,HINDOLAM FV,SHANMUKHAPRIYA FV,DHANYASI F,"
+        "SHUBHAPANTUVARALI F,VARALI GD,DWIJAVANTI V,KHARAHARAPRIYA D,ANANDABHAIRAVI D,CHARUKESI D,SINDHUBHAIRAVI D,SIMHENDRAMADHYAMAM D,HEMAVATI X,KAPI D")
+said(P, "HEMAVATI X")          # X: a listener's essay on Hemavati (nadhasudharasa.blogspot.com, 2007)
+# Q: the raga library of the Darbar festival (darbar.org/raga): "can portray rasas like ... very effectively". It gives devotion to nearly
+# every raga, so that alone places none
+said(J, "ANANDABHAIRAVI Q,ARABHI Q,ATANA Q,BEGADA Q,BILAHARI Q,BINDUMALINI Q,DARBAR Q,DEVAGANDHARI Q,DEVAMANOHARI Q,"
+        "GAMBHEERANATTAI Q,GOWLA Q,HAMSANADAM Q,HARIKAMBHOJI Q,HINDOLAM Q,HUSENI Q,JANARANJANI Q,KALYANI Q,KAMBHOJI Q,KANADA Q,"
+        "KANNADA Q,KAPI Q,KEDARAM Q,KEERAVANI Q,KHAMAS Q,LATANGI Q,MANDARI Q,MANIRANGU Q,MOHANAM Q,MOHANAKALYANI Q,NAGASWARALI Q,"
+        "NALINAKANTHI Q,RANJANI Q,SIMHENDRAMADHYAMAM Q,SURUTTI Q,TODI Q,VACHASPATI Q,VASANTHA Q,SUDDHASAVERI Q,SHANMUKHAPRIYA Q,"
+        "NATTAI Q,POORVIKALYANI Q,SARASANGI Q")
+said(P, "BINDUMALINI Q,CHAKRAVAKAM Q,CHARUKESI Q,DWIJAVANTI Q,HINDOLAM Q,KALYANAVASANTHAM Q,PANTUVARALI Q,KAPI Q,KEDARAM Q,"
+        "LALITHA Q,MOHANAM Q,NAYAKI Q,SAMA Q,SARAMATI Q,SAVERI Q,VAGADHISWARI Q,YADUKULAKAMBHOJI Q,YAMUNA KALYANI Q,"
+        "MAYAMALAVAGOWLA Q")
+said(L, "ANANDABHAIRAVI Q,ARABHI Q,BEGADA Q,BILAHARI Q,CHARUKESI Q,DARBAR Q,DWIJAVANTI Q,HINDOLAM Q,HUSENI Q,KALYANAVASANTHAM Q,"
+        "KALYANI Q,PANTUVARALI Q,KAMBHOJI Q,KANADA Q,KAPI Q,KEDARAM Q,KHAMAS Q,LALITHA Q,LATANGI Q,MANIRANGU Q,MOHANAM Q,"
+        "MOHANAKALYANI Q,MUKHARI Q,RANJANI Q,VACHASPATI Q,VASANTHA Q,BHAIRAVI Q,SHANMUKHAPRIYA Q,NATTAIKURINJI Q,POORVIKALYANI Q")
+said(T, "ANANDABHAIRAVI Q,BILAHARI Q,BINDUMALINI Q,CHAKRAVAKAM Q,CHANDRAJYOTI Q,CHARUKESI Q,DHANYASI Q,DHARMAVATI Q,DWIJAVANTI Q,"
+        "HAMIR KALYANI Q,HAMSANANDI Q,HEMAVATI Q,HINDOLAM Q,HUSENI Q,KALYANAVASANTHAM Q,KALYANI Q,PANTUVARALI Q,KANADA Q,"
+        "KANNADAGOWLA Q,KEERAVANI Q,LALITHA Q,LATANGI Q,MADHYAMAVATI Q,MALAYAMARUTHAM Q,MANIRANGU Q,MOHANAM Q,MUKHARI Q,"
+        "NATABHAIRAVI Q,NAYAKI Q,RAMAPRIYA Q,RANJANI Q,REVATI Q,SAHANA Q,SOWRASHTRAM Q,SAVERI Q,SINDHUBHAIRAVI Q,SRI Q,SURUTTI Q,"
+        "TODI Q,VAGADHISWARI Q,VAKULABHARANAM Q,VARALI Q,YADUKULAKAMBHOJI Q,YAMUNA KALYANI Q,BOWLI Q,BRINDAVANA SARANGA Q,"
+        "SUDDHADHANYASI Q,SHANMUKHAPRIYA Q,MAYAMALAVAGOWLA Q,NATTAI Q,REETHIGOWLA Q,SARASANGI Q,SHUBHAPANTUVARALI Q")
+said(B, "DARBAR Q,KAMBHOJI Q")
+said(J, "TILANG I"); said(L, "TILANG I"); said(E, "TILANG I,CHANDRAKAUNS I")   # I: Artium Academy and Artipedia, a page for each
+# D: the academy's pages on these; O: others, named in docs/FEELING.md
+said(E, "SIVARANJANI D,DESH W")
+said(T, "SIVARANJANI D,DARBARIKANADA W")
+said(L, "SIVARANJANI D,BAGESHRI D,DESH D,MAAND O,GOURIMANOHARI O")
+said(J, "MAAND O,HAMSADHWANI C,MOHANAM C,ATANA C")          # C: Chitra Srikrishna, singer (citizenmatters.in)
+said(P, "SAMA C")
+said(T, "SAHANA C,SHUBHAPANTUVARALI C")
+said(L, "BRINDAVANA SARANGA C")
+# nor an hour for these 67
+HOUR = {n: b for b, s in (
+    (M, "GUNDAKRIYA,KOKILAPRIYA,MEGHARANJANI,NATAKAPRIYA,SUDDHA SIMANTINI,VAKULABHARANAM,VASANTABHAIRAVI"),
+    (E, "ABHERI,AMRITAVAHINI,AMRITAVARSHINI,BAHUDARI,BINDUMALINI,CHANDRAJYOTI,DWIJAVANTI,GAMANASHRAMA,GARUDADHWANI,"
+        "HAMIR KALYANI,HAMSABHRAMARI,HAMSANADAM,HAMSANARAYANI,JANARANJANI,JAYANTHASRI,KADANAKUTHUHALAM,KALYANAVASANTHAM,"
+        "KAMALAMANOHARI,KANNADA,KAPI,KARNARANJANI,KOKILADHWANI,KUMUDAKRIYA,KUNTALAVARALI,LATANGI,MALAVI,MOHANAKALYANI,"
+        "NAGAGANDHARI,NAGASWARALI,NALINAKANTHI,NAVARASAKANADA,NAYAKI,POORNASHADJAM,RAMAPRIYA,RASIKAPRIYA,RATHIPATHIPRIYA,"
+        "RISHABHAPRIYA,SARAMATI,SARANGA,SARASANGI,SHUBHAPANTUVARALI,SUMANESARANJANI,SUNADAVINODINI,SURYA,VACHASPATI,"
+        "VAGADHISWARI,VARAMU,VASANTHI,VIJAYANAGARI,VIJAYASHRI,YAMUNA KALYANI"),
+    (B, "GAMBHEERANATTAI,KANNADAGOWLA,KOKILAVARALI,MADHYAMAVATI,NATTAI,REVATI,SALAGABHAIRAVI,SINDHUBHAIRAVI,SOWRASHTRAM")) for n in s.split(',')}
+# no source names a feeling for these 41: placed by their likeness to the ragas that have one (docs/FEELING.md)
+LIKE = {
+    "NAGAGANDHARI": T | L, "KAMALAMANOHARI": J, "POORNACHANDRIKA": J, "KOKILAVARALI": J, "KARNARANJANI": T | L, "KOKILAPRIYA": T,
+    "SALAGABHAIRAVI": T, "JAYANTHASRI": T, "POORNASHADJAM": T, "RATHIPATHIPRIYA": L | J, "JAGANMOHINI": J, "SUDDHA SIMANTINI": T,
+    "KUMUDAKRIYA": T | P, "VASANTABHAIRAVI": T | P, "VIJAYANAGARI": J, "SUDDHA BANGALA": T | P, "GUNDAKRIYA": T | P, "ANDOLIKA": J,
+    "REVAGUPTI": P | T, "NARAYANI": J, "KOKILADHWANI": J, "VASANTHI": T, "MALAVI": J, "HAMSABHRAMARI": T, "AMRITAVAHINI": T,
+    "MEGHARANJANI": T, "HAMSANARAYANI": J, "SUMANESARANJANI": T | L, "CHANDRAKAUNS": T | L, "SUNADAVINODINI": J, "VIJAYASHRI": T,
+    "GAMANASHRAMA": T, "BAHUDARI": J, "NATAKAPRIYA": T, "SURYA": T, "VARAMU": L | J, "RISHABHAPRIYA": T, "GARUDADHWANI": J,
+    "RASIKAPRIYA": J, "NARAYANAGOWLA": J, "RUDRAPRIYA": L,
+}
+# no raga is both joyful and tender: the one more sources name; where as many name each, this. Courage alone gives way to sorrow
+# (Hamsanandi's is "valour in a fit of rage"), else what its source names first
+EVEN = {"KEERAVANI": T, "HAMSANANDI": T, "RANJANI": T, "LATANGI": T, "MANIRANGU": T, "POORVIKALYANI": T, "SARASANGI": T, "SIMHENDRAMADHYAMAM": T,
+        "MALAYAMARUTHAM": J, "SURUTTI": J, "BINDUMALINI": J}
+names = re.findall(r'^    \{"([A-Z ]+)", "[^"]*", \d,', (Path(__file__).parent.parent / "firmware/src/dsp/raga.c").read_text(), re.M)
+assert not set(SAID) - set(names), set(SAID) - set(names)
+table, basis = [], []
+for name in names:
+    got, src = 0, {}
+    for b, s in SAID.get(name, []):
+        got |= b
+        for bit in (M, E, J, P, L, T):
+            if b & bit: src[bit] = src.get(bit, '') + ''.join(x for x in s if x not in src.get(bit, ''))
+    if not got & B: got |= HOUR[name]
+    most = max([len(src.get(x, '')) for x in (J, P, L, T)])           # a feeling fewer than half as many name as the leading one: out
+    for x in (J, P, L, T):
+        if len(src.get(x, '')) * 2 < most: got &= ~x; src.pop(x, None)
+    if got & J and got & T:
+        j, t = len(src[J]), len(src[T])
+        out = T if j > t else J if t > j else J ^ T ^ EVEN[name]
+        got &= ~out; del src[out]
+    if not got & (J | P | L | T):
+        got |= LIKE[name]
+    got |= 64 * any(x in src for x in (J, P, L, T)) | 128 * any(x in src for x in (M, E))      # a source names its feeling; its hour
+    table.append(got); basis.append(src)
+if len(sys.argv) > 1:                                # the document's list
+    for bit, t in ((M, 'Morning'), (E, 'Evening, night'), (J, 'Joyful'), (P, 'Peaceful'), (L, 'Love, devotion'), (T, 'Tender')):
+        own = [f"{n.title()} {' '.join(basis[i][bit])}" for i, n in enumerate(names) if table[i] & bit and bit in basis[i]]
+        by = [n.title() for i, n in enumerate(names) if table[i] & bit and bit not in basis[i]]
+        print(f"| {t} | {', '.join(sorted(own))} | {', '.join(sorted(by))} |")
+else:
+    print('static const uint8_t FEELS[RAGA_N] = {     /* [docs/FEELING.md] a bit for each feeling, FEEL_MORNING the lowest; 64, 128: a source names its feeling, its hour: tools/feelings.py */')
+    for i in range(0, len(table), 25): print('    ' + ', '.join(map(str, table[i:i + 25])) + ',')
+    print('};')
+    for bit, t in ((M, 'morning'), (E, 'evening'), (J, 'joy'), (P, 'peace'), (L, 'love'), (T, 'tender')):
+        print(t, sum(bool(x & bit) for x in table), 'said', sum(bit in b for b in basis), file=sys.stderr)
+    for x in (J, P, L, T): print(x, [n for i, n in enumerate(names) if table[i] & x and x not in basis[i]], file=sys.stderr)
