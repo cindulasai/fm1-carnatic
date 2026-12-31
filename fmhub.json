@@ -7,5 +7,6 @@
   "color": "#FFAD97",
   "sounds": "none",
   "play": "https://cindulasai.github.io/fm1-carnatic/",
-  "image": "docs/img/card.png"
+  "image": "docs/img/card.png",
+  "verify": "hub-162fa799"
 }
