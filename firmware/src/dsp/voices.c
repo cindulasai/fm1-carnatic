@@ -745,6 +745,7 @@ static void live_reset(void)
     live.place = live.wob = live.shim = live.tint[0] = live.tint[1] = live.bite = 0.0f;
     live.n = 0;
 }
+static float viola_slice(float hz);
 #include "family.h"
 
 static void swara_tone(int voice,int ch,const float t[4]);
@@ -752,12 +753,23 @@ static void swara_begin(int fresh);
 static void swara_reset(void);
 static void swara_free(int on);
 
+#include "violin2_slice.h"
+
 void vx_tone(int voice, int ch, const float turned[4])
 {
     float t[4];
     const look_t *was = dress[0].l;
     if ((unsigned)voice >= VX_NLEAD)
         return;
+    if (voice == VX_VIOLIN) {
+        int on = ch == 0;                 /* CLASSIC is VIOLIN 2; the others the bowed string */
+#ifdef EN_TEST_BOWED                      /* host tests of the bowed string: every preset is the model */
+        on = 0;
+#endif
+        if (v2.on != on && ld.on)
+            ais.fade = 128;
+        v2.on = on;
+    }
     ch = look_wear(0, voice, ch, turned, t);
     pn_tines = voice == VX_KEYS && dress[0].l == &LOOK[VX_KEYS][4];
     if (was != dress[0].l && ld.on)
@@ -1116,6 +1128,8 @@ static float lead(float hz)
             lb.n++;
             return fiddle(hz, ld.env, ld.vel, &ais.attack, &lb.rs);
         }
+        if (v2.on)
+            return slice_violin(hz * live.bend, hz, ld.env * live.lift, ld.vel, &lb.rs, lb.n++, 1.0f);
         return bow_lead(hz * live.bend, ld.env * live.lift, ld.vel) * VN_OUT;
     }
     {   /* flute: an open pipe, additive. Its overtones by register, as Carnatic players' held notes measure (docs/
@@ -1941,6 +1955,7 @@ void vx_init(void)
     mr_dice[0] = mr_dice[1] = mr_dice[2] = 0;
     hand.rs = 338442u;                              /* (its first note is a plain one) */
     hand.push = hand.spot = vn_light = 0.0f;
+    slice_reset();
     upa_init();
     temple_init();
     temple = tp_rest = 0;

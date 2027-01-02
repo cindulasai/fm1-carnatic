@@ -1,6 +1,6 @@
 # The kutcheri screen
 
-Press **Play** and listen for the four tanpura strings. **Knob 4** changes the lead. Choose **Swaram** with **Select** to see the percussion and tala right away after the drone introduction. In **Alapana** the musicians play in free time, so the beat number stays hidden. **SCL** (SEL on some panels) shows the raga's scale, then its guide, then the stage again. FX has the sound page.
+Press **Play** and listen for the four tanpura strings. **ALGORITHM** changes the lead. Choose **Swaram** with **Select** to see the percussion and tala right away after the drone introduction. In **Alapana** the musicians play in free time, so the beat number stays hidden. **SCL** (SEL on some panels) shows the raga's scale, then its guide, then the stage again. FX has the sound page.
 
 The note above the lead is white during a composed phrase and green for a key you play. A dot above or below marks the octave. Blue marks a responding accompanist when the lead rests. The beat number at the left and the grouped squares along the front of the carpet refer to the same akshara. With a singer, the tala hand has its own corner below the mridangam player. The number advances with the tala even when the drum is silent. During a tani, watch the ghatam and kanjira players trade strokes with the mridangam.
 

@@ -22,15 +22,15 @@ SECTIONS
      * push each other out of it (a singer in SWARAM waited 53 % more often when the songs moved them; tests/emu_test.py 46.6). The group is
      * larger than the cache, so the peak still moves a few points, 77 to 82 %, with the size of the code after it. */
     .text : { KEEP(*(.text.crt0))
-        *(.text.vx_render) *(.text.cm_render) *(.text.lead) *(.text.schedule)
-        *(.text.bow) *(.text.up_tick) *(.text.up_run) *(.text.raga_gamaka_at) *(.text.raga_note) *(.text.raga_can) *(.text.acc_hz)
+        *(.text.vx_render) *(.text.cm_render) *(.text.lead) *(.text.bow) *(.text.schedule)
+        *(.text.up_tick) *(.text.up_run) *(.text.raga_gamaka_at) *(.text.raga_note) *(.text.raga_can) *(.text.acc_hz)
         *(.text.lead_cents) *(.text.song_diff) *(.text.fm1_alnk0_irq)
         *(.text.fm_expf) *(.text.raga_*) *(.text.fm_*)
         *(.text.acc_cents) *(.text.vx_acc_on) *(.text.vx_acc_pitch) *(.text.fm1_timer5_irq) *(.text.log_op) *(.text.stroke)
         /* then the rest of the sound code with its own tables, so that songs and pictures growing cannot move them apart */
         *dsp_voices.o(.text* .rodata .rodata.*) *dsp_cm.o(.text* .rodata.cst*) *dsp_raga.o(.text* .rodata .rodata.*)
         *dsp_composer.o(.text*) *dsp_tala.o(.text* .rodata .rodata.*)
-        *(.text*) *(.rodata*) . = ALIGN(4); _etext = .; } > XIP
+        *(.text*) *(.rodata*) *(.far_text) . = ALIGN(4); _etext = .; } > XIP
     .ram_text : { _rt_start = .; KEEP(*(.ram_text*)) . = ALIGN(4); _rt_end = .; } > RAMTEXT AT > XIP
     _rt_load = LOADADDR(.ram_text);
     .data : { . = ALIGN(4); _data_start = .; *(.data*) *(.sdata*) . = ALIGN(4); _data_end = .; } > RAM AT > XIP

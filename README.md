@@ -29,7 +29,7 @@ In the browser, click the panel or use your computer keyboard. Drag a knob to tu
 | **A whole concert**, from varnam to mangalam | **GLO** | `6` |
 | **One raga**, from alapana to the drums | **PLAY** | `Space` |
 | **Another raga** | turn **PRESETS** | drag |
-| **Another instrument or singer** | turn **KNOB 4** | drag |
+| **Another instrument or singer** | turn **ALGORITHM** | drag |
 | **A concert for your mood or the hour** | hold **GLO** | hold `6` |
 | **A ragam-tanam-pallavi** | **EDIT** | `5` |
 | **Your own phrase, turned into music** | a few white keys, then pause | `A` `S` `D` `F` … |
@@ -81,11 +81,11 @@ They play as their families do: the flute breathes, the violin bows, the guitar 
 | **GLO** | [Concert](docs/CONCERT.md): an opening (mostly a varnam), contrasting pieces, your raga as the long main piece, two light ones and the mangalam. It starts from anywhere. Press again for the mangalam, once more to stop at once. Hold it to choose [a feeling or a time of day](docs/FEELING.md). |
 | **EDIT** | Concert RTP: the same, with a ragam-tanam-pallavi as the main piece. Pressed during a Concert it changes the main piece without starting again. It has ragamalika swaras; held: off, or on again |
 | **Presets** | Browse in either direction. One step left from 01 reaches 154. |
-| **Algorithm** | Tala: Adi (8), Rupaka (6), Misra Chapu (7), Khanda Chapu (5), Misra Jhampa (10), Khanda Triputa (9), Adi 2-kalai (16) |
+| **Knob 4** | Tala: Adi (8), Rupaka (6), Misra Chapu (7), Khanda Chapu (5), Misra Jhampa (10), Khanda Triputa (9), Adi 2-kalai (16) |
 | **Select** | Stage: Auto (the whole concert arc), Alapana, Tanam, Kriti, Swaram (kalpanaswaram, then the tani and its mohara) or Pallavi (a one-cycle line with its arudi, niraval, trikalam, swaras, the tani) |
 | **Knob 1** | Kalam: tempo in aksharas per minute, 40 to 120 |
 | **Knob 2** | Gamaka depth, 0 to 100 % |
-| **Knob 4** | Lead voice, in alphabetical order: [analog synth](docs/SYNTH.md), chitravina, electric violin, flute, [fusion](docs/RECITAL.md), acoustic guitar, harmonium, jalatharangam, keyboard, mandolin, nadaswaram (with its temple ensemble), saxophone, slide guitar, veena, viola, violin, VOCAL FEMALE and VOCAL MALE ([how they sing tanam](docs/TANAM.md)). Every screen shows its place in that list (1 to 18) before the name, for example 4 FLUTE, so a favourite is easy to find again; SAVE keeps it. In FX, ALGORITHM selects Man or Boy for VOCAL MALE, Woman or Girl for VOCAL FEMALE |
+| **ALGORITHM** | Lead voice, in alphabetical order: [analog synth](docs/SYNTH.md), chitravina, electric violin, flute, [fusion](docs/RECITAL.md), acoustic guitar, harmonium, jalatharangam, keyboard, mandolin, nadaswaram (with its temple ensemble), saxophone, slide guitar, veena, viola, violin, VOCAL FEMALE and VOCAL MALE ([how they sing tanam](docs/TANAM.md)). Every screen shows its place in that list (1 to 18) before the name, for example 4 FLUTE, so a favourite is easy to find again; SAVE keeps it. In FX, ALGORITHM selects Man or Boy for VOCAL MALE, Woman or Girl for VOCAL FEMALE |
 | **Knob 3** | Sruti: Sa on any note from C to B (C3 to B3), shown with its kattai: C 1, C# 1.5, D 2 … B 7 |
 | **SCL** (SEL) | Two pages to read: the raga's scale, then its [guide](docs/LISTENING.md). The knobs change nothing there except PRESETS, which turns to another raga. Hold SCL and turn SELECT to set **Memory**, how long the line you play is kept: OFF (the lead only answers it), 1 KRITI, 3 KRITIS, or KEEP (until you stop; the start). SAVE keeps the setting. Hold SCL and turn PRESETS to jump through the ragas by letter. The guide has the raga's [time and feeling](docs/FEELING.md) (and says when they are by likeness, no source found), songs with their composers, six phrases (each on a black key) and resting notes; SELECT turns its pages. Once more returns. |
 | **FX** | Open TONE where you left it, even after a power-off; a lead newly chosen with Knob 4 opens on its own sound. All the sound settings are here. Hold FX to choose who leads in the concerts: [new players](docs/PLAYERS.md#players-who-change-in-a-concert) at each raga (the start), many within one, or one throughout. The top line shows the stage's own knobs: kalam, gamaka, sruti and lead. PLAY starts and pauses the music and FX stays open. Press FX again to return to the concert. |
@@ -197,7 +197,7 @@ The project's tests check these properties over thousands of generated pieces:
 <summary><b>Known limits</b></summary>
 
 Limits:
-- **Tone.** The instrument sound is a physically modelled approximation. It still needs a Carnatic musician's ear. The flute's and the violin's follow measurements of published recordings; no recording is in the firmware, and no artist is imitated.
+- **Tone.** The instrument sound is a physically modelled approximation. It still needs a Carnatic musician's ear. The flute's and the violin's follow measurements of published recordings; no recording is in the firmware, and no artist is imitated. The violin and viola play one-cycle shapes rebuilt from harmonics measured on a [CC0 solo violin](https://github.com/sgossner/VSCO-2-CE) (a Western player).
 - **Phrase grammar.** The phrases and gamaka shapes are original work from standard theory. No composition is copied. A knowledgeable musician should review them before anyone calls this an authentic performer.
 - **Tani avartanam.** About 19 cycles in all, much shorter than a concert's. There is one change of nadai (tisra). The morsing plays only if you choose it, in the kanjira's place.
 - **Ghatam and kanjira.** Physically modelled (a clay shell with the pot's air; a skin bent by the left hand, with jingles), playing the mridangam's solkattu on their own strokes. Their tone needs a percussionist's ear.

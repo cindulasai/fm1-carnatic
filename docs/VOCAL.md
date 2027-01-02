@@ -1,6 +1,6 @@
 # Vocal
 
-Four synthetic singers in two leads. Knob 4 has **VOCAL MALE** (a man or a boy) and **VOCAL FEMALE** (a woman or a girl). Press FX and turn **ALGORITHM** on the lead to choose between the two; each lead remembers its last choice until the power goes off. PRESETS changes the character of the present singer. K1 to K4 control diction, breath, warmth and opening. SELECT moves to the backing violin, where ALGORITHM sets its volume. Each singer keeps their own tone settings.
+Four synthetic singers in two leads. ALGORITHM has **VOCAL MALE** (a man or a boy) and **VOCAL FEMALE** (a woman or a girl). Press FX and turn **ALGORITHM** on the lead to choose between the two; each lead remembers its last choice until the power goes off. PRESETS changes the character of the present singer. K1 to K4 control diction, breath, warmth and opening. SELECT moves to the backing violin, where ALGORITHM sets its volume. Each singer keeps their own tone settings.
 
 It was first called Swara Voice. This version replaces that one's sound; old saves open with the same singer. No recording is in the firmware or in this repository, and it copies no named singer.
 

@@ -73,11 +73,11 @@ Two buttons play a whole concert, whatever Select is on:
 
 **Knob 2** sets the **gamaka** depth. Gamakas are the slides and shakes that give Carnatic music its sound. At 0 the notes are plain; at 100 they are fully ornamented. Sa and Pa are never shaken, as the tradition requires (the nadaswaram's lips shade a long one by 24 cents at most, as the masters' do). Each swara's gamaka depends on its neighbours, as a singer's does: a slide (jaru) across a wide leap, a stress from the note below on a repeated swara (janta), a touch from above (nokku), a flick up before a falling note (orikkai). Swaras that never rest, such as Todi's Ga and Ni, keep moving between their turning points. At speed the ornaments thin out, and a note too short to move is sung plain.
 
-**Knob 4** chooses the **lead instrument**: veena, violin, flute, acoustic guitar, nadaswaram, electric mandolin, chitravina, saxophone, keyboard, viola, slide guitar, jalatharangam, harmonium, fusion, analog synth, or a singer: VOCAL FEMALE (a woman or a girl) or VOCAL MALE (a man or a boy), chosen with ALGORITHM in FX. They sing tanam [the way vocalists do](TANAM.md). The nadaswaram brings the temple ensemble with it: a second nadaswaram, the tavil in place of the mridangam (it plays first, and under the alapana), the ottu in place of the tanpura, and the talam keeping the tala. The guitar plays quick swaras in pairs, picking the first and sliding or hammering to the second, as Carnatic guitarists do.
+**ALGORITHM** chooses the **lead instrument**: veena, violin, flute, acoustic guitar, nadaswaram, electric mandolin, chitravina, saxophone, keyboard, viola, slide guitar, jalatharangam, harmonium, fusion, analog synth, or a singer: VOCAL FEMALE (a woman or a girl) or VOCAL MALE (a man or a boy), chosen with ALGORITHM in FX. They sing tanam [the way vocalists do](TANAM.md). The nadaswaram brings the temple ensemble with it: a second nadaswaram, the tavil in place of the mridangam (it plays first, and under the alapana), the ottu in place of the tanpura, and the talam keeping the tala. The guitar plays quick swaras in pairs, picking the first and sliding or hammering to the second, as Carnatic guitarists do.
 
 **Knob 3** sets the **sruti**: the pitch of Sa, from C to B. The screen also gives its *kattai*, the number Carnatic musicians use for it: C is 1, D 2, E 3, F 4, G 5, A 6, B 7, and a black key is the half above (C# 1.5, F# 4.5). Choose one that suits your voice or another instrument; men often sing at 1 to 2 kattai, women at 4.5 to 5.
 
-**FX** opens the sound controls. Choose FLUTE with knob 4 on the main screen and press FX. The highlighted name is the part you are editing.
+**FX** opens the sound controls. Choose FLUTE with ALGORITHM on the main screen and press FX. The highlighted name is the part you are editing.
 
 1. Turn **PRESETS** to hear the flute types. Turn right from Venu for Rich Venu. Knobs 1 through 4 change breath, brightness, the puff at the start of a note (CHIFF) and hollowness.
 2. Turn **SELECT** right to highlight VIOLIN. Turn **PRESETS** one step right from Classic for Concert. Knobs 1 through 4 now adjust bow attack, brightness, the scratch of the bow hair (ROSIN) and body resonance.
@@ -88,11 +88,11 @@ Two buttons play a whole concert, whatever Select is on:
 
 - **NEW PLAYERS** (the usual): another instrument or singer for each raga
 - **MANY PLAYERS**: they also change within a long raga, for example a veena, then a voice, then a nadaswaram
-- **ONE PLAYER**: the instrument on knob 4 all the way through
+- **ONE PLAYER**: the instrument on ALGORITHM all the way through
 
 Your own instrument always opens the concert, and comes back when it ends. [How the others are chosen](PLAYERS.md#players-who-change-in-a-concert).
 
-FX opens again where you left it, even after a power-off. Choose another instrument with knob 4 and it opens on that instrument. **PLAY** starts, pauses and goes on, and the page you are on stays (on SCL's pages and in the lessons too).
+FX opens again where you left it, even after a power-off. Choose another instrument with ALGORITHM and it opens on that instrument. **PLAY** starts, pauses and goes on, and the page you are on stays (on SCL's pages and in the lessons too).
 
 The singer has a separate backing violin. The solo violin keeps its own settings too. Keep turning SELECT to reach [Tanpura, Hall, Effects](RECITAL.md) and [Players](PLAYERS.md). Nadaswaram skips Tanpura. PRESETS and knobs 1 through 4 work the same way. The raga, stage and tala stay fixed while you edit. [Violin sounds](VIOLIN_TONE.md) · Flute and singer · [Veena, guitar and nadaswaram](LEAD_TONES.md)
 

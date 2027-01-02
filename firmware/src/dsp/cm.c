@@ -157,7 +157,12 @@ void cm_set_violin_level(int value)
     }
 }
 
-static int preset_max(int row) { return row == TN_HALL || row == TN_DRONE || row == TN_PLAYERS ? 5 : 7; }
+static int preset_max(int row)
+{
+    if (row == 2 || row == TN_BACKING || row == TN_BACKING + 1) return 6;     /* the violin has seven */
+    if (row == 3) return 4;                                                   /* the veena five */
+    return row == TN_HALL || row == TN_DRONE || row == TN_PLAYERS ? 5 : 7;
+}
 #include "players.h"
 static volatile int practice_mode;
 /* FX's tanpura has one choice more than its sounds: the first, MY ENV, is the practice tanpura's own strings, plucking and
@@ -294,8 +299,8 @@ void cm_tone_text(int k, char *b, int len)
     static const char *const names[TN_VOICES][8] = {
         {"VENU", "RICH VENU", "BASS VENU", "AIRY", "WHISTLE", "HOLLOW REED", "DUET", "OLD RECORD"},
         {"MALE", "FEMALE", "LIGHT", "BOLD", "CHOIR"},
-        {"CLASSIC", "CONCERT", "MELLOW", "BRISK", "FIDDLE", "PIZZICATO", "DUET", "OLD RECORD"},
-        {"VEENA", "MELLOW", "METAL", "CHITRA", "HARP", "TANJORE", "DUET", "OLD RECORD"},
+        {"CLASSIC", "CONCERT", "MELLOW", "BRISK", "DEEP", "DUET", "OLD VIOLIN"},
+        {"VEENA", "MELLOW", "METAL", "DUET", "JAWARI"},
         {"STEEL", "FINGER", "BRIDGE", "MUTED", "SLIDE", "NYLON", "12 STRING", "OLD RECORD"},
         {"ORIGINAL", "TIMIRI", "MELLOW", "BRASSY", "CHANTER", "FROM AFAR", "DUET", "OLD RECORD"},
         [TN_MANDOLIN] = {"CONCERT","SWEET","CRYSTAL","VINTAGE","SINGING","PALM","DUET","OLD RECORD"},

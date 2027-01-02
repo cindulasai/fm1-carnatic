@@ -1,6 +1,6 @@
 # The analog synth
 
-Knob 4, **ANALOG SYNTH** (first in the list). A thick single voice in the manner of the three-oscillator synths of about 1970. It is not a Carnatic instrument, so it never joins a concert by itself (docs/PLAYERS.md). Chosen, it plays the raga's own swaras, gamakas and phrases, like every other lead.
+ALGORITHM, **ANALOG SYNTH** (first in the list). A thick single voice in the manner of the three-oscillator synths of about 1970. It is not a Carnatic instrument, so it never joins a concert by itself (docs/PLAYERS.md). Chosen, it plays the raga's own swaras, gamakas and phrases, like every other lead.
 
 ## How the sound is made
 

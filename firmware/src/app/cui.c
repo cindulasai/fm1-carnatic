@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* FM1 Carnatic panel and screen. Unity-built after gfx.c (drawing) and announce.c; shared with the host simulator.
  *
- *   PRESETS raga · ALGORITHM tala · SELECT stage · KNOB 1 kalam · KNOB 2 gamaka · KNOB 3 sruti · KNOB 4 lead voice
+ *   PRESETS raga · ALGORITHM lead voice · SELECT stage · KNOB 1 kalam · KNOB 2 gamaka · KNOB 3 sruti · KNOB 4 tala
  *   SCL: scale and mix (knobs 1-4: tanpura, mridangam, lead, reverb) · HOME: the stage · SAVE: keep the settings
  *   FX: the tone page (SELECT part, PRESETS type, ALGORITHM violin level, knobs 1-4 tone)
  *   PLAY: start / stop · OCT- / OCT+: the keys' octave · keys: swaras (snapped to the raga) */
@@ -266,10 +266,10 @@ void settings_apply(void)
 }
 
 /* ------------------------------------------------------------------ controls --- */
-static const int8_t ENC_PARAM[NE] = {CP_STAGE, CP_TALA, CP_RAGA, CP_KALAM, CP_GAMAKA, CP_SRUTI, CP_VOICE};
+static const int8_t ENC_PARAM[NE] = {CP_STAGE, CP_VOICE, CP_RAGA, CP_KALAM, CP_GAMAKA, CP_SRUTI, CP_TALA};
 static const char *const MEM_NAME[MEM_N] = {"MEM OFF", "MEM 1 KRITI", "MEM 3 KRITIS", "MEM KEEP"};
 
-/* K4's place in the instrument list, before the name, so a favourite is easy to find again. */
+/* ALGORITHM's place in the instrument list, before the name, so a favourite is easy to find again. */
 static void voice_label(char *out,int len,int shortname)
 {
     int v=cm_get(CP_VOICE), n;
@@ -1406,15 +1406,15 @@ static void draw(void)
             }
         }
         if (concert) {                            /* what is playing: the stage or the piece, the part, the tala */
-            char tala[24], stage[24];
-            cm_param_text(CP_TALA, cm_now(CP_TALA), tala, sizeof tala);
+            char lead[32], stage[24];
+            voice_label(lead, sizeof lead, 0);
             cm_param_text(CP_STAGE, cm_get(CP_STAGE), stage, sizeof stage);
             int which = cm_get(CP_STAGE), x, n = 0;
             uint16_t tint = which == ST_CONCERT ? RGB(74,232,140) : which >= ST_CONCERT_RTP ? RGB(206,150,255) : gold;
-            /* The raga is the title. Here: the mode, the piece, the part, the tala, in the large letters or, too long, without
+            /* The raga is the title. Here: the mode, the piece, the part, the player, in the large letters or, too long, without
              * the piece, then without the mode's second word, then in the small ones. */
             const char *w[4] = {!named ? stage : away ? "RAGAMALIKA" : which == ST_CONCERT_RGM && !*section ? "RTP RAGAMALIKA" : which == ST_CONCERT ? "CONCERT" : "RTP",
-                                away ? "" : piece, section, tala};
+                                away ? "" : piece, section, lead + (lead[1] == ' ' ? 2 : 3)};   /* (without its number) */
             const uint16_t ink_of[4] = {tint, fg_col, fg_col, gold};
             const felucca_font_t *f = &FONT_B;
             for (int go = 0; go < 3; go++) {
@@ -1443,14 +1443,12 @@ static void draw(void)
             cm_param_text(CP_KALAM, cm_now(CP_KALAM), knob[0] + 6, sizeof knob[0] - 6);
             cm_param_text(CP_GAMAKA, cm_get(CP_GAMAKA), knob[1] + 6, sizeof knob[1] - 6);
             cm_param_text(CP_SRUTI, cm_get(CP_SRUTI), knob[2], sizeof knob[2]);
-            voice_label(knob[3], sizeof knob[3], 0);
+            cm_param_text(CP_TALA, cm_now(CP_TALA), knob[3], sizeof knob[3]);
             const felucca_font_t *f = &FONT_B;
-            for (int go = 0; go < 3; go++) {       /* (too long: without the instrument's number, then in the small letters) */
+            for (int go = 0; go < 3; go++) {       /* (too long: in the small letters) */
                 for (wide = i = 0; i < 4; i++) wide += text_w(f, knob[i]) - (i < 2 ? 2 * text_w(f, "^") : 0);
                 if (wide + 3 * 7 <= 238) break;
                 if (go) f = &FONT_XS;
-                else for (i = 0; knob[3][0] >= '0' && knob[3][0] <= '9' && i < 3; i++) memmove(knob[3], knob[3] + 1, sizeof knob[3] - 1);
-                if (knob[3][0] == ' ') memmove(knob[3], knob[3] + 1, sizeof knob[3] - 1);
             }
             int gap = (236 - wide) / 3 < 14 ? (236 - wide) / 3 : 14, x = (240 - wide - 3 * gap) / 2;
             for (i = 0; i < 4; i++) x += ui_control_in(f, x, 18, knob[i], 0) + gap;

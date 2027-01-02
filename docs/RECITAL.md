@@ -1,6 +1,6 @@
 # Recital sounds on FM-1
 
-Turn **Knob 4** (the instruments are in alphabetical order). Stop on **Mandolin**, **Chitravina** or **Saxophone**. Hold a key and press a second key before releasing the first to hear joined notes. Release the keys between attacks for separate strokes. The pitch path still comes from the selected raga and Gamaka depth.
+Turn **ALGORITHM** (the instruments are in alphabetical order). Stop on **Mandolin**, **Chitravina** or **Saxophone**. Hold a key and press a second key before releasing the first to hear joined notes. Release the keys between attacks for separate strokes. The pitch path still comes from the selected raga and Gamaka depth.
 
 Press **FX**. **SELECT** moves around the parts, **PRESETS** changes the named sound, and the four numbered controls follow the rows. Press **FX** again to leave; it opens next time at the same part, unless you choose another lead. **SAVE** remembers all parts. Each lead has independent settings. Tanpura, Hall, Players and Effects are shared across leads.
 
@@ -18,7 +18,7 @@ Press **FX**. **SELECT** moves around the parts, **PRESETS** changes the named s
 
 * **Concert** starts with Sabha, Players on Full concert and Effects on Bypass. The original six lead sounds and their positions are preserved. Veena's CHITRA preset remains a veena character.
 * **Practice** uses Hall's Practice preset and Players' Play along (Sing along with a singer). Set Lead to zero for drone alone. Change it back before playing the keys. The tala display and the concert clock keep going when you silence drums. The musicians still illustrate the programmed gestures.
-* **Experiment** starts two SELECT steps left from the lead, on Effects. Echo is a fixed 285 ms repeat, independent of tempo. If it competes with the tala, lower Echo or choose Bypass. Turn Knob 4 to Fusion for the optional electronic leads.
+* **Experiment** starts two SELECT steps left from the lead, on Effects. Echo is a fixed 285 ms repeat, independent of tempo. If it competes with the tala, lower Echo or choose Bypass. Turn ALGORITHM to Fusion for the optional electronic leads.
 
 Controls are offsets from the selected preset. Start at 50. A preset may already mute a part or reach a control limit. On Players the knobs are the levels themselves. Settings saved by older versions through CTN5 are read with the new pages centered. Older builds do not understand CTN6.
 
@@ -26,7 +26,7 @@ The instruments are synthesized approximations. The animated stage and FX pages 
 
 ## More concert instruments
 
-Turn Knob 4 to Keyboard, Viola, Slide Guitar, Jalatharangam, Harmonium or Fusion. Each lead has eight sounds ([list](LEAD_TONES.md)) and its own four settings. Try the same phrase on each, then compare separate attacks with overlapping keys.
+Turn ALGORITHM to Keyboard, Viola, Slide Guitar, Jalatharangam, Harmonium or Fusion. Each lead has eight sounds ([list](LEAD_TONES.md)) and its own four settings. Try the same phrase on each, then compare separate attacks with overlapping keys.
 
 | Lead | Knobs | What to listen for |
 |---|---|---|

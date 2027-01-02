@@ -2,19 +2,15 @@
 [VX_VEENA] = {
     {1,{0,0,0,0}, 2,-5, 0,0,0, 0,0, 0,0, 0,0, 6},            /* MELLOW: plucked over the frets */
     {2,{0,0,0,0}, -3,3, 0,0,0, 0,0, 0,0, 0,0, -2},            /* METAL: by the bridge */
-    {3,{0,0,40,0}, 3,2, 11,20,8, 0,0, 0,0, 0,0, -36}, /* CHITRA: all the side strings, a big gourd */
-    {4,{0,0,0,0}, -8,8, 0,0,0, 0,0, 0,0, 8,0, 12}, /* HARP */
-    {0,{-60,-40,60,20}, 8,-20, 7,20,8, 0,0, 0,0, 25,0, -45}, /* TANJORE: an old jackwood body, deep */
     {0,{0,0,0,0}, DUET, -6},
-    {0,{0,30,0,0}, OLD78, -4}},
-[VX_VIOLIN] = {
+    {0,{100,40,90,0}, 0,0, 0,0,0, 0,0, 0,0, 0,0, -12}},          /* JAWARI: the bridge's buzz full, a longer ring (closer to recordings) */
+[VX_VIOLIN] = {   /* CLASSIC: VIOLIN 2 (violin2_slice.h); the others the bowed string (docs/VIOLIN_TONE.md) */
     {1,{0,0,0,50}, 4,-6, 0,0,0, 0,0, 0,0, 0,0, -14}, /* CONCERT: a full body */
     {2,{0,0,0,0}, 4,-12, 0,0,0, 0,0, 0,0, 25,0, 2},          /* MELLOW: over the fingerboard, soft bows */
     {3,{0,0,0,0}, 0,0, 0,0,0, 0,0, 0,0, 0,0, 0}, /* BRISK: near the bridge */
-    {4,{0,0,0,0}, 0,0, 0,0,0, 0,0, 0,0, 0,0, 16},             /* FIDDLE */
-    {1,{60,20,-60,0}, 3,-4, 15,20,6, 0,0, 0,0, 0,32, 30},     /* PIZZICATO: plucked */
-    {0,{0,0,0,0}, DUET, -7}, 
-    {0,{0,0,40,0}, OLD78, -19}},
+    {0,{0,-20,0,30}, 7,-6, 14,10,5, 0,0, 0,0, 0,0, -16},      /* DEEP: a darker, larger body */
+    {0,{0,0,0,0}, DUET, -7},
+    {0,{0,0,0,0}, 0,0, 0,0,0, 0,0, 0,0, 0,0, 0}},              /* OLD VIOLIN: the modelled string, the default until 2027 */
 [VX_FLUTE] = {
     {1,{0,0,45,0}, -3,1, 60,10,7, 0,0, 0,0, 0,0, -14}, /* RICH VENU: rich in overtones */
     {2,{0,0,0,0}, 0,0, 0,0,0, 0,0, 0,0, 0,0, 18},             /* BASS VENU */

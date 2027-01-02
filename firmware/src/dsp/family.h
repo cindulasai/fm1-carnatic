@@ -69,7 +69,10 @@ static float family_sound(int v,float hz)
              v==VX_FUSION ? .0023f-.0021f*k[0] : .003f+.0027f*k[0];
     float down=v==VX_FUSION ? .0014f-.0011f*k[3] : .0015f;
     ld.env=fm_flush(ld.env+((ld.on ? 1.0f : 0.0f)-ld.env)*(ld.on ? up : down));
-    if (v==VX_VIOLA || v==VX_ELECTRIC) {
+    if (v==VX_VIOLA) {            /* the violin's slices in a larger body; little bow noise: no hiss */
+        return viola_slice(hz);
+    }
+    if (v==VX_ELECTRIC) {
         if (!(lb.n&31)) violin_glide(&lb);
         float y=bow(&lb,hz,ld.env,ld.vel)*VN_OUT;
         if (v==VX_ELECTRIC) {

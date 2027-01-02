@@ -1,6 +1,6 @@
 # The players: who sits with the lead, and how loud
 
-Press **FX** and turn SELECT one step left from the lead: **PLAYERS**. Knob 1 is the tanpura (ottu), 2 the mridangam (tavil), 3 the side drums (ghatam, kanjira or morsing) and 4 the lead. Reverb is with the rest of the room, on **HALL**, knob 4.
+Press **FX** and turn SELECT one step left from the lead: **PLAYERS**. Knob 1 is the tanpura (ottu), 2 the mridangam (tavil), 3 the side drums (ghatam, kanjira or morsing) and 4 the lead. Reverb is with the rest of the room, on **HALL**, ALGORITHM.
 
 **PRESETS** sets them all together, the reverb and the backing violin too. The line under the name says who plays, and the stage shows it. Turn a knob and it becomes **YOUR MIX**; try the presets freely, YOUR MIX stays at the end of the list until you make another or switch off. Choose another instrument and the same preset is worked out again for it.
 
@@ -35,12 +35,12 @@ Who plays follows practice: the violin and mridangam with a singer; [mridangam a
 
 ## Players who change in a concert
 
-Hold FX to choose: NEW PLAYERS (another lead for each raga, the usual), MANY PLAYERS (also within a long raga) or ONE PLAYER. It works in CONCERT and CONCERT RTP, with or without the ragamalika. AUTO and the single stages keep the instrument on knob 4.
+Hold FX to choose: NEW PLAYERS (another lead for each raga, the usual), MANY PLAYERS (also within a long raga) or ONE PLAYER. It works in CONCERT and CONCERT RTP, with or without the ragamalika. AUTO and the single stages keep the instrument on ALGORITHM.
 
-- **Who opens.** Your own instrument, always. It also returns for the closing mangalam and when the music stops, and it is the one SAVE keeps. Turning knob 4 during a concert makes that instrument yours, until the next change.
+- **Who opens.** Your own instrument, always. It also returns for the closing mangalam and when the music stops, and it is the one SAVE keeps. Turning ALGORITHM during a concert makes that instrument yours, until the next change.
 - **When.** Between two pieces a player changes in the breath before the music. Within a raga a player changes only where a phrase begins, at a new part (alapana, its middle, its end, tanam, pallavi or kriti, niraval, swaras), and only after at least 45 seconds.
 - **Who comes.** Each lead has a mark from 0 to 3 for eight parts of a concert (`firmware/src/dsp/band.h`). Kalam 90 and faster favours flute and mandolin; 60 and slower favours veena, chitravina and nadaswaram. A low Sa favours the male voice, a high Sa the female voice. Players not heard yet come first, and nobody follows themselves. The rest is chance.
-- **Who never comes by themselves.** Keyboard, harmonium, fusion, analog synth, slide and electric guitar, and the children's voices. Choose them on knob 4. Jalatharangam skips ragas with much gamaka, since a bowl cannot slide between notes. Nadaswaram joins within a raga only during the alapana, since it brings its own drums.
+- **Who never comes by themselves.** Keyboard, harmonium, fusion, analog synth, slide and electric guitar, and the children's voices. Choose them on ALGORITHM. Jalatharangam skips ragas with much gamaka, since a bowl cannot slide between notes. Nadaswaram joins within a raga only during the alapana, since it brings its own drums.
 - **Their clothes.** With a new raga and a new player the whole stage changes its silks. When the player changes within a raga, only the new lead wears another colour. Your own player opens and closes in the usual dress.
 - **Songs.** A recorded concert plays back with the same players at the same places.
 
